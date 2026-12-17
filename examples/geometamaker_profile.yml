@@ -1,0 +1,8 @@
+contact:
+  email: jane.doe@example.org
+  organization: Example Conservation Lab
+  individual_name: Jane Doe
+  position_name: Research Scientist
+license:
+  title: CC-BY-4.0
+  path: https://creativecommons.org/licenses/by/4.0/

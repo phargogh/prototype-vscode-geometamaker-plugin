@@ -1,0 +1,681 @@
+{
+  "pydantic": "2.14.4",
+  "results": {
+    "examples/broken_table.csv.yml": {
+      "0.1.0": {
+        "valid": false,
+        "errors": [
+          [
+            "descripton"
+          ],
+          [
+            "spatial"
+          ]
+        ]
+      },
+      "0.1.1": {
+        "valid": false,
+        "errors": [
+          [
+            "descripton"
+          ],
+          [
+            "spatial"
+          ]
+        ]
+      },
+      "0.2.0": {
+        "valid": false,
+        "errors": [
+          [
+            "descripton"
+          ],
+          [
+            "spatial"
+          ]
+        ]
+      },
+      "0.3.0": {
+        "valid": false,
+        "errors": [
+          [
+            "descripton"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.3.2": {
+        "valid": false,
+        "errors": [
+          [
+            "descripton"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.4.0": {
+        "valid": false,
+        "errors": [
+          [
+            "descripton"
+          ],
+          [
+            "spatial",
+            "crs"
+          ]
+        ]
+      }
+    },
+    "examples/geometamaker_profile.yml": {
+      "0.1.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.1.1": {
+        "valid": true,
+        "errors": []
+      },
+      "0.2.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.3.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.3.2": {
+        "valid": true,
+        "errors": []
+      },
+      "0.4.0": {
+        "valid": true,
+        "errors": []
+      }
+    },
+    "examples/landcover.tif.yml": {
+      "0.1.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "bands",
+            "0",
+            "gdal_metadata"
+          ],
+          [
+            "data_model",
+            "bands",
+            "0",
+            "raster_attribute_table"
+          ],
+          [
+            "data_model",
+            "gdal_metadata"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.1.1": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "bands",
+            "0",
+            "gdal_metadata"
+          ],
+          [
+            "data_model",
+            "bands",
+            "0",
+            "raster_attribute_table"
+          ],
+          [
+            "data_model",
+            "gdal_metadata"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.2.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "bands",
+            "0",
+            "raster_attribute_table"
+          ],
+          [
+            "keywords",
+            "0"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.3.0": {
+        "valid": false,
+        "errors": [
+          [
+            "keywords",
+            "0"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.3.2": {
+        "valid": false,
+        "errors": [
+          [
+            "keywords",
+            "0"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.4.0": {
+        "valid": true,
+        "errors": []
+      }
+    },
+    "examples/legacy_vector.geojson.yml": {
+      "0.1.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.1.1": {
+        "valid": true,
+        "errors": []
+      },
+      "0.2.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.3.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.3.2": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.4.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      }
+    },
+    "examples/study_area-metadata.yml": {
+      "0.1.0": {
+        "valid": false,
+        "errors": [
+          [
+            "type"
+          ]
+        ]
+      },
+      "0.1.1": {
+        "valid": false,
+        "errors": [
+          [
+            "type"
+          ]
+        ]
+      },
+      "0.2.0": {
+        "valid": false,
+        "errors": [
+          [
+            "type"
+          ]
+        ]
+      },
+      "0.3.0": {
+        "valid": false,
+        "errors": [
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.3.2": {
+        "valid": false,
+        "errors": [
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      },
+      "0.4.0": {
+        "valid": true,
+        "errors": []
+      }
+    },
+    "examples/watersheds.geojson.yml": {
+      "0.1.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "gdal_metadata"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.1.1": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "gdal_metadata"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.2.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.3.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.3.2": {
+        "valid": true,
+        "errors": []
+      },
+      "0.4.0": {
+        "valid": false,
+        "errors": [
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      }
+    },
+    "test/fixtures/vector_0.1.2.yml": {
+      "0.1.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.1.1": {
+        "valid": true,
+        "errors": []
+      },
+      "0.2.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.3.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.3.2": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.4.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "foreignKeys"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "data_model",
+            "missingValues"
+          ],
+          [
+            "data_model",
+            "primaryKey"
+          ],
+          [
+            "n_features"
+          ],
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      }
+    },
+    "test/fixtures/vector_0.3.3.yml": {
+      "0.1.0": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "gdal_metadata"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.1.1": {
+        "valid": false,
+        "errors": [
+          [
+            "data_model",
+            "fields"
+          ],
+          [
+            "data_model",
+            "gdal_metadata"
+          ],
+          [
+            "data_model",
+            "layers"
+          ],
+          [
+            "n_features"
+          ]
+        ]
+      },
+      "0.2.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.3.0": {
+        "valid": true,
+        "errors": []
+      },
+      "0.3.2": {
+        "valid": true,
+        "errors": []
+      },
+      "0.4.0": {
+        "valid": false,
+        "errors": [
+          [
+            "spatial",
+            "crs"
+          ],
+          [
+            "spatial",
+            "crs_units"
+          ]
+        ]
+      }
+    }
+  }
+}

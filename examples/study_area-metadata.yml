@@ -1,0 +1,45 @@
+contact:
+  email: jane.doe@example.org
+  organization: Example Conservation Lab
+  individual_name: Jane Doe
+  position_name: Research Scientist
+license:
+  path: https://creativecommons.org/licenses/by/4.0/
+  title: CC-BY-4.0
+geometamaker_version: 0.4.1
+bytes: 1052672
+format: ''
+uid: sizetimestamp:9a8b7c
+path: study_area
+scheme: file
+type: collection
+last_modified: 2026-12-01 10:00:00 UTC
+citation: ''
+description: All inputs for the Example Watershed sediment model run.
+doi: ''
+edition: ''
+keywords:
+- sediment
+lineage: Assembled by hand from the datasets listed below.
+placenames:
+- Example Watershed
+purpose: ''
+title: Example Watershed model inputs
+url: ''
+spatial:
+  bounding_box:
+    xmin: 440720.0
+    ymin: 3751320.0
+    xmax: 471440.0
+    ymax: 3779040.0
+  crs:
+    epsg: 32611
+    wkt: ''
+    units: metre
+items:
+- path: landcover.tif
+  description: Landcover raster
+  metadata: landcover.tif.yml
+- path: broken_table.csv
+  description: Biophysical table
+  metadata: broken_table.csv.yml

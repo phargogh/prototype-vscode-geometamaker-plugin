@@ -1,0 +1,247 @@
+{
+  "name": "geometamaker-yaml",
+  "displayName": "GeoMetaMaker YAML Tools",
+  "description": "Validation (against multiple geometamaker versions), spellchecking, completion and hover docs for geometamaker metadata YAML documents.",
+  "version": "0.0.1",
+  "publisher": "natcap-prototype",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --no-warnings --test test/*.test.ts",
+    "schemas": "uv run --python 3.12 --no-project --with \"pydantic>=2.7\" --with pyyaml python scripts/generate_schemas.py",
+    "crosscheck": "uv run --python 3.12 --no-project --with \"pydantic>=2.7\" --with pyyaml python scripts/crosscheck.py",
+    "package": "npm run build && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "nspell": "^2.1.5",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "dictionary-en": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/natcap/geometamaker"
+  },
+  "activationEvents": [
+    "onLanguage:yaml"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "geometamaker.selectVersion",
+        "title": "Select geometamaker Version for Validation",
+        "category": "GeoMetaMaker"
+      },
+      {
+        "command": "geometamaker.showCompatibility",
+        "title": "Show Version Compatibility of This Document",
+        "category": "GeoMetaMaker"
+      },
+      {
+        "command": "geometamaker.validateWorkspace",
+        "title": "Validate All Metadata in Workspace",
+        "category": "GeoMetaMaker"
+      },
+      {
+        "command": "geometamaker.validateWithPython",
+        "title": "Validate with Installed geometamaker (Python)",
+        "category": "GeoMetaMaker"
+      },
+      {
+        "command": "geometamaker.describeDataset",
+        "title": "Describe Dataset (create metadata)",
+        "category": "GeoMetaMaker"
+      },
+      {
+        "command": "geometamaker.migrate",
+        "title": "Migrate Document to Selected geometamaker Version",
+        "category": "GeoMetaMaker"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "geometamaker.describeDataset",
+          "when": "resourceExtname =~ /^\\.(tif|tiff|gpkg|shp|geojson|json|csv|nc|img|vrt|asc|zip|tgz|gz|fgb|parquet|kml|xlsx)$/i || explorerResourceIsFolder",
+          "group": "7_modification"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "geometamaker.describeDataset"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "yaml",
+        "path": "./snippets/geometamaker.json"
+      }
+    ],
+    "configuration": {
+      "title": "GeoMetaMaker",
+      "properties": {
+        "geometamaker.validation.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate geometamaker documents against the bundled data-model schemas."
+        },
+        "geometamaker.validation.version": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "latest",
+            "installed",
+            "0.4.1",
+            "0.4.0",
+            "0.3.3",
+            "0.3.2",
+            "0.3.1",
+            "0.3.0",
+            "0.2.1",
+            "0.2.0",
+            "0.1.2",
+            "0.1.1",
+            "0.1.0"
+          ],
+          "enumDescriptions": [
+            "Use each document's `geometamaker_version`.",
+            "Always use the newest bundled models.",
+            "Use the version of geometamaker installed in `#geometamaker.pythonPath#` (or the Python extension's interpreter).",
+            "Pin to geometamaker 0.4.1.",
+            "Pin to geometamaker 0.4.0.",
+            "Pin to geometamaker 0.3.3.",
+            "Pin to geometamaker 0.3.2.",
+            "Pin to geometamaker 0.3.1.",
+            "Pin to geometamaker 0.3.0.",
+            "Pin to geometamaker 0.2.1.",
+            "Pin to geometamaker 0.2.0.",
+            "Pin to geometamaker 0.1.2.",
+            "Pin to geometamaker 0.1.1.",
+            "Pin to geometamaker 0.1.0."
+          ],
+          "markdownDescription": "Which version of the geometamaker data models to validate against."
+        },
+        "geometamaker.validation.delayMs": {
+          "type": "number",
+          "default": 300,
+          "description": "Delay after typing before re-validating, in milliseconds."
+        },
+        "geometamaker.lint.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run extra checks beyond the schema (bounding box order, nodata vs. band type, duplicate keywords, DOI/email format, ...)."
+        },
+        "geometamaker.lint.recommendedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "title",
+            "description",
+            "keywords",
+            "license",
+            "contact",
+            "lineage"
+          ],
+          "description": "Top-level properties that should be filled in.  Empty ones are reported and counted in the status bar."
+        },
+        "geometamaker.lint.recommendedSeverity": {
+          "type": "string",
+          "enum": [
+            "off",
+            "hint",
+            "info",
+            "warning",
+            "error"
+          ],
+          "default": "info",
+          "description": "Severity for empty recommended fields."
+        },
+        "geometamaker.lint.describeFieldsAndBands": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report table fields and raster bands that have neither a title nor a description."
+        },
+        "geometamaker.spellcheck.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Spellcheck prose values (titles, descriptions, lineage, keywords, ...)."
+        },
+        "geometamaker.spellcheck.severity": {
+          "type": "string",
+          "enum": [
+            "hint",
+            "info",
+            "warning"
+          ],
+          "default": "info",
+          "description": "Severity for spelling issues."
+        },
+        "geometamaker.spellcheck.words": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra words to accept (case-insensitive).  Quick fixes add words here at user or workspace level."
+        },
+        "geometamaker.spellcheck.keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "title",
+            "description",
+            "purpose",
+            "lineage",
+            "citation",
+            "position_name",
+            "keywords",
+            "placenames",
+            "aliases"
+          ],
+          "description": "Keys whose string values (or list items) are spellchecked."
+        },
+        "geometamaker.spellcheck.minWordLength": {
+          "type": "number",
+          "default": 3,
+          "description": "Words shorter than this are not checked."
+        },
+        "geometamaker.pythonPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Python interpreter with geometamaker installed, used by *Validate with Installed geometamaker*, *Describe Dataset* and the `installed` version setting.  Defaults to the Python extension's selected interpreter, then `python3`."
+        },
+        "geometamaker.workspace.exclude": {
+          "type": "string",
+          "default": "**/{node_modules,.git,.venv,venv,env}/**",
+          "description": "Glob of files to skip when validating the whole workspace."
+        }
+      }
+    }
+  }
+}

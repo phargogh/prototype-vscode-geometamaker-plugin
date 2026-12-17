@@ -1,0 +1,62 @@
+# This document has deliberate problems to show off the extension.
+contact:
+  email: not-an-email
+  organization: Example Conservation Lab
+  individual_name: ''
+  position_name: ''
+license:
+  path: ''
+  title: ''
+geometamaker_version: 0.4.1
+bytes: '2048'
+format: csv
+uid: sizetimestamp:0b8e
+path: biophysical_table.csv
+scheme: file
+type: table
+last_modified: 2026-12-01 10:00:00 UTC
+citation: ''
+descripton: Biophysical paramaters for each landcover class.
+doi: zenodo 12345
+edition: ''
+keywords:
+- carbon
+- Carbon
+- ecosytem services
+lineage: Compiled from the litrature and expert elicitation.
+placenames: []
+purpose: ''
+title: Biophysical Table
+url: example.org/biophysical
+spatial:
+  bounding_box:
+    xmin: 10.0
+    ymin: 5.0
+    xmax: -10.0
+    ymax: 95.0
+  crs:
+    units: degree
+encoding: utf-8
+sources:
+- biophysical_table.csv
+data_model:
+  fields:
+  - name: lucode
+    type: integer
+    description: Landcover code
+    title: ''
+    units: ''
+  - name: c_above
+    type: floating
+    description: ''
+    title: ''
+    units: Mg/ha
+  - name: c_above
+    type: floating
+    description: ''
+    title: ''
+    units: Mg/ha
+  missingValues: []
+  primaryKey:
+  - lu_code
+  foreignKeys: []

@@ -1,0 +1,57 @@
+{
+  "geometamaker keyword": {
+    "prefix": "gmm-keyword",
+    "description": "A keyword object with a controlled vocabulary (geometamaker >= 0.4)",
+    "body": [
+      "- name: ${1:keyword}",
+      "  vocabulary: ${2:''}",
+      "  url: ${3:''}",
+      "  aliases: []"
+    ]
+  },
+  "geometamaker contact": {
+    "prefix": "gmm-contact",
+    "description": "Contact block",
+    "body": [
+      "contact:",
+      "  email: ${1:''}",
+      "  organization: ${2:''}",
+      "  individual_name: ${3:''}",
+      "  position_name: ${4:''}"
+    ]
+  },
+  "geometamaker license CC-BY-4.0": {
+    "prefix": "gmm-license",
+    "description": "License block",
+    "body": [
+      "license:",
+      "  title: ${1|CC-BY-4.0,CC-BY-SA-4.0,CC-BY-NC-4.0,CC0-1.0,ODbL-1.0,PDDL-1.0|}",
+      "  path: ${2:https://creativecommons.org/licenses/by/4.0/}"
+    ]
+  },
+  "geometamaker table field": {
+    "prefix": "gmm-field",
+    "description": "A field in a table schema",
+    "body": [
+      "- name: ${1:field_name}",
+      "  type: ${2|string,integer,floating,boolean,date,Integer,Real,String|}",
+      "  description: ${3:''}",
+      "  title: ${4:''}",
+      "  units: ${5:''}"
+    ]
+  },
+  "geometamaker profile": {
+    "prefix": "gmm-profile",
+    "description": "A geometamaker_profile.yml with contact and license",
+    "body": [
+      "contact:",
+      "  email: ${1:''}",
+      "  organization: ${2:''}",
+      "  individual_name: ${3:''}",
+      "  position_name: ${4:''}",
+      "license:",
+      "  title: ${5:CC-BY-4.0}",
+      "  path: ${6:https://creativecommons.org/licenses/by/4.0/}"
+    ]
+  }
+}

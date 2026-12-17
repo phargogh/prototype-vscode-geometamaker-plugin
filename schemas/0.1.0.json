@@ -1,0 +1,872 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "geometamakerVersion": "0.1.0",
+  "releases": [
+    "0.1.0"
+  ],
+  "generatedWith": {
+    "pydantic": "2.14.4"
+  },
+  "resources": {
+    "archive": "#/$defs/ArchiveResource",
+    "table": "#/$defs/TableResource",
+    "vector": "#/$defs/VectorResource",
+    "raster": "#/$defs/RasterResource"
+  },
+  "profile": "#/$defs/Profile",
+  "$defs": {
+    "ArchiveResource": {
+      "additionalProperties": false,
+      "description": "Class for metadata for an archive resource.",
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContactSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenseSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometamaker_version": {
+          "default": "",
+          "title": "Geometamaker Version",
+          "type": "string"
+        },
+        "metadata_path": {
+          "default": "",
+          "title": "Metadata Path",
+          "type": "string"
+        },
+        "bytes": {
+          "default": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "encoding": {
+          "default": "",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "format": {
+          "default": "",
+          "title": "Format",
+          "type": "string"
+        },
+        "uid": {
+          "default": "",
+          "title": "Uid",
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "scheme": {
+          "default": "",
+          "title": "Scheme",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "title": "Type",
+          "type": "string"
+        },
+        "last_modified": {
+          "default": "",
+          "title": "Last Modified",
+          "type": "string"
+        },
+        "sources": {
+          "items": {},
+          "title": "Sources",
+          "type": "array"
+        },
+        "citation": {
+          "default": "",
+          "title": "Citation",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "doi": {
+          "default": "",
+          "title": "Doi",
+          "type": "string"
+        },
+        "edition": {
+          "default": "",
+          "title": "Edition",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {},
+          "title": "Keywords",
+          "type": "array"
+        },
+        "lineage": {
+          "default": "",
+          "title": "Lineage",
+          "type": "string"
+        },
+        "placenames": {
+          "items": {},
+          "title": "Placenames",
+          "type": "array"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "compression": {
+          "title": "Compression",
+          "type": "string"
+        }
+      },
+      "required": [
+        "compression"
+      ],
+      "title": "ArchiveResource",
+      "type": "object"
+    },
+    "BandSchema": {
+      "additionalProperties": false,
+      "description": "Class for metadata for a raster band.",
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "gdal_type": {
+          "title": "Gdal Type",
+          "type": "string"
+        },
+        "numpy_type": {
+          "title": "Numpy Type",
+          "type": "string"
+        },
+        "nodata": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Nodata"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "units": {
+          "default": "",
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "gdal_type",
+        "numpy_type",
+        "nodata"
+      ],
+      "title": "BandSchema",
+      "type": "object"
+    },
+    "BoundingBox": {
+      "description": "Class for a spatial bounding box.",
+      "properties": {
+        "xmin": {
+          "title": "Xmin",
+          "type": "number"
+        },
+        "ymin": {
+          "title": "Ymin",
+          "type": "number"
+        },
+        "xmax": {
+          "title": "Xmax",
+          "type": "number"
+        },
+        "ymax": {
+          "title": "Ymax",
+          "type": "number"
+        }
+      },
+      "required": [
+        "xmin",
+        "ymin",
+        "xmax",
+        "ymax"
+      ],
+      "title": "BoundingBox",
+      "type": "object"
+    },
+    "ContactSchema": {
+      "additionalProperties": false,
+      "description": "Class for keeping track of contact info.",
+      "properties": {
+        "email": {
+          "default": "",
+          "title": "Email",
+          "type": "string"
+        },
+        "organization": {
+          "default": "",
+          "title": "Organization",
+          "type": "string"
+        },
+        "individual_name": {
+          "default": "",
+          "title": "Individual Name",
+          "type": "string"
+        },
+        "position_name": {
+          "default": "",
+          "title": "Position Name",
+          "type": "string"
+        }
+      },
+      "title": "ContactSchema",
+      "type": "object"
+    },
+    "FieldSchema": {
+      "additionalProperties": false,
+      "description": "Metadata for a field in a table.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "units": {
+          "default": "",
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "FieldSchema",
+      "type": "object"
+    },
+    "LicenseSchema": {
+      "additionalProperties": false,
+      "description": "Class for storing license info.",
+      "properties": {
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "title": "LicenseSchema",
+      "type": "object"
+    },
+    "Profile": {
+      "additionalProperties": false,
+      "description": "Class for a metadata profile.\n\nA Profile can store metadata properties that are likely to apply\nto more than one resource, such as ``contact`` and ``license``.",
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContactSchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenseSchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Profile",
+      "type": "object"
+    },
+    "RasterResource": {
+      "additionalProperties": false,
+      "description": "Class for metadata for a raster resource.",
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContactSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenseSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometamaker_version": {
+          "default": "",
+          "title": "Geometamaker Version",
+          "type": "string"
+        },
+        "metadata_path": {
+          "default": "",
+          "title": "Metadata Path",
+          "type": "string"
+        },
+        "bytes": {
+          "default": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "encoding": {
+          "default": "",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "format": {
+          "default": "",
+          "title": "Format",
+          "type": "string"
+        },
+        "uid": {
+          "default": "",
+          "title": "Uid",
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "scheme": {
+          "default": "",
+          "title": "Scheme",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "title": "Type",
+          "type": "string"
+        },
+        "last_modified": {
+          "default": "",
+          "title": "Last Modified",
+          "type": "string"
+        },
+        "sources": {
+          "items": {},
+          "title": "Sources",
+          "type": "array"
+        },
+        "citation": {
+          "default": "",
+          "title": "Citation",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "doi": {
+          "default": "",
+          "title": "Doi",
+          "type": "string"
+        },
+        "edition": {
+          "default": "",
+          "title": "Edition",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {},
+          "title": "Keywords",
+          "type": "array"
+        },
+        "lineage": {
+          "default": "",
+          "title": "Lineage",
+          "type": "string"
+        },
+        "placenames": {
+          "items": {},
+          "title": "Placenames",
+          "type": "array"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "data_model": {
+          "$ref": "#/$defs/RasterSchema"
+        },
+        "spatial": {
+          "$ref": "#/$defs/SpatialSchema"
+        }
+      },
+      "required": [
+        "data_model",
+        "spatial"
+      ],
+      "title": "RasterResource",
+      "type": "object"
+    },
+    "RasterSchema": {
+      "additionalProperties": false,
+      "description": "Class for metadata for raster bands.",
+      "properties": {
+        "bands": {
+          "items": {
+            "$ref": "#/$defs/BandSchema"
+          },
+          "title": "Bands",
+          "type": "array"
+        },
+        "pixel_size": {
+          "items": {},
+          "title": "Pixel Size",
+          "type": "array"
+        },
+        "raster_size": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "items": {},
+              "type": "array"
+            }
+          ],
+          "title": "Raster Size"
+        }
+      },
+      "required": [
+        "bands",
+        "pixel_size",
+        "raster_size"
+      ],
+      "title": "RasterSchema",
+      "type": "object"
+    },
+    "SpatialSchema": {
+      "additionalProperties": false,
+      "description": "Class for keeping track of spatial info.",
+      "properties": {
+        "bounding_box": {
+          "$ref": "#/$defs/BoundingBox"
+        },
+        "crs": {
+          "title": "Crs",
+          "type": "string"
+        },
+        "crs_units": {
+          "title": "Crs Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bounding_box",
+        "crs",
+        "crs_units"
+      ],
+      "title": "SpatialSchema",
+      "type": "object"
+    },
+    "TableResource": {
+      "additionalProperties": false,
+      "description": "Class for metadata for a table resource.",
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContactSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenseSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometamaker_version": {
+          "default": "",
+          "title": "Geometamaker Version",
+          "type": "string"
+        },
+        "metadata_path": {
+          "default": "",
+          "title": "Metadata Path",
+          "type": "string"
+        },
+        "bytes": {
+          "default": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "encoding": {
+          "default": "",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "format": {
+          "default": "",
+          "title": "Format",
+          "type": "string"
+        },
+        "uid": {
+          "default": "",
+          "title": "Uid",
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "scheme": {
+          "default": "",
+          "title": "Scheme",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "title": "Type",
+          "type": "string"
+        },
+        "last_modified": {
+          "default": "",
+          "title": "Last Modified",
+          "type": "string"
+        },
+        "sources": {
+          "items": {},
+          "title": "Sources",
+          "type": "array"
+        },
+        "citation": {
+          "default": "",
+          "title": "Citation",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "doi": {
+          "default": "",
+          "title": "Doi",
+          "type": "string"
+        },
+        "edition": {
+          "default": "",
+          "title": "Edition",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {},
+          "title": "Keywords",
+          "type": "array"
+        },
+        "lineage": {
+          "default": "",
+          "title": "Lineage",
+          "type": "string"
+        },
+        "placenames": {
+          "items": {},
+          "title": "Placenames",
+          "type": "array"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "data_model": {
+          "$ref": "#/$defs/TableSchema"
+        }
+      },
+      "title": "TableResource",
+      "type": "object"
+    },
+    "TableSchema": {
+      "additionalProperties": false,
+      "description": "Class for metadata for tables.",
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FieldSchema"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "missingValues": {
+          "items": {},
+          "title": "Missingvalues",
+          "type": "array"
+        },
+        "primaryKey": {
+          "items": {},
+          "title": "Primarykey",
+          "type": "array"
+        },
+        "foreignKeys": {
+          "items": {},
+          "title": "Foreignkeys",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fields"
+      ],
+      "title": "TableSchema",
+      "type": "object"
+    },
+    "VectorResource": {
+      "additionalProperties": false,
+      "description": "Class for metadata for a vector resource.",
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContactSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenseSchema"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometamaker_version": {
+          "default": "",
+          "title": "Geometamaker Version",
+          "type": "string"
+        },
+        "metadata_path": {
+          "default": "",
+          "title": "Metadata Path",
+          "type": "string"
+        },
+        "bytes": {
+          "default": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "encoding": {
+          "default": "",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "format": {
+          "default": "",
+          "title": "Format",
+          "type": "string"
+        },
+        "uid": {
+          "default": "",
+          "title": "Uid",
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "scheme": {
+          "default": "",
+          "title": "Scheme",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "title": "Type",
+          "type": "string"
+        },
+        "last_modified": {
+          "default": "",
+          "title": "Last Modified",
+          "type": "string"
+        },
+        "sources": {
+          "items": {},
+          "title": "Sources",
+          "type": "array"
+        },
+        "citation": {
+          "default": "",
+          "title": "Citation",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "doi": {
+          "default": "",
+          "title": "Doi",
+          "type": "string"
+        },
+        "edition": {
+          "default": "",
+          "title": "Edition",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {},
+          "title": "Keywords",
+          "type": "array"
+        },
+        "lineage": {
+          "default": "",
+          "title": "Lineage",
+          "type": "string"
+        },
+        "placenames": {
+          "items": {},
+          "title": "Placenames",
+          "type": "array"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "data_model": {
+          "$ref": "#/$defs/TableSchema"
+        },
+        "n_features": {
+          "title": "N Features",
+          "type": "integer"
+        },
+        "spatial": {
+          "$ref": "#/$defs/SpatialSchema"
+        }
+      },
+      "required": [
+        "n_features",
+        "spatial"
+      ],
+      "title": "VectorResource",
+      "type": "object"
+    }
+  }
+}
